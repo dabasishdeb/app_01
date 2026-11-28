@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F8F7F2;
+  --color-surface: #FFFEFA;
+  --color-ink: #24211F;
+  --color-muted: #5F5A54;
+  --color-burgundy: #74283F;
+  --color-burgundy-deep: #5D1F32;
+  --color-line: #DED9CF;
+  --color-parchment-card: #F2EEE2;
+  --color-sage-card: #E9EEE7;
+  --color-rose-card: #F3E8E5;
+
+  --font-display: "Playfair Display", "Noto Serif Bengali", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-bn: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-burgundy);
+    outline-offset: 2px;
+  }
+}
+
+.font-display-serif {
+  font-family: var(--font-display);
+}
+
+.tabular-nums-data {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes vivaWave {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.viva-wave-bar {
+  transform-origin: center;
+  animation: vivaWave 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

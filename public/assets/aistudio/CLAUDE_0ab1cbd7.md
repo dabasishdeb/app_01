@@ -1,0 +1,26 @@
+# CLAUDE.md — AI Viva Examiner Agent
+
+Read `PROJECT_MASTER_PROMPT.md` and `USER_JOURNEY_WORKFLOW.md` before every approved task. The compact master is the controlling specification; the journey file defines the real install-to-result flow. Read only relevant sections of `PROJECT_MASTER_PROMPT_FULL_REFERENCE.md` and supporting guides for the current feature; do not reload all long references every turn. If wording conflicts, compact master and explicit user decisions govern; all features remain additive. For Phase 0, read the full reference and all supporting specifications once.
+
+## Non-negotiable project rules
+- Preserve existing working code, data, completed phases and every original/new feature. All requirements are additive. Inspect the actual app repository; this instruction kit is not the application source.
+- Supabase + PostgreSQL is the user's mandatory backend and single production system of record. Do not reselect Firebase/another backend. Room, if present, may only be non-authoritative read-only cache; no offline drafts or operations.
+- The app is ONLINE-ONLY. All sign-in, protected data, uploads, question generation, enrollment, Viva, AI, submission, evaluation, monitoring and reports require Internet. On disconnect, block operations, preserve only server-acknowledged data and recover from Supabase after reconnect. No offline queues or offline Viva. Follow `ONLINE_ONLY_AND_RECOVERY.md`.
+- All three question sources are mandatory: (A) course PDF/image content stored in Supabase and retrieved with provenance; (B) real online search/retrieval through a secure server-side provider with verifiable citations; (C) Teacher-authored/approved questions. Support each individually and Mixed combinations. No fabricated results/citations or silent source fallback.
+- Implement TQ-01: Teacher question authoring, approval, immutable versioning, select/pin/assign to target student/session, exact wording in Text and Voice, private rubric/reference-answer protection, audit, and atomic pinned-first allocation. Preserve campaign-wide unique question-ID and capacity rules.
+- Keep the complete existing AI Viva engine, intent handling, semantic evaluation, Exam/Practice, follow-up/adaptive rules, two-way Voice, PEAS, anti-cheating, live monitoring/Student POV, consent-based media/replay, dashboards, history, reports, Android and PC PWA. Implement all DIF-01–DIF-07.
+- Same brand/design system for Student and Teacher/Admin portal entry, with separate role-based navigation and server-verified authorization. Platform Admin, Teacher and Student remain distinct roles.
+- Bangla/English UI localization (I18N-01) and persistent role-secure in-app notifications (NOTIFY-01) are mandatory; push remains opt-in and free-provider dependent.
+- Teacher PDF/image binary files go to Supabase Private Storage; PostgreSQL stores metadata, ownership, course/version, extraction/OCR text/chunks, page provenance and processing state. Validate, preview, retry, protect, retain and delete correctly. Never expose private files.
+- No fake controls, AI output, marks, reports, dashboard metrics or tests. Every feature must be genuinely integrated and evidenced.
+- After each feature, pass the ten independent checks in the master prompt. For critical allocation, concurrency, idempotency, security and timer flows, additionally run at least ten distinct repeat/batch scenarios. Fix and rerun failures before moving on.
+- Finish one approved feature completely before starting another. No arbitrary timebox; use maximum practical free-tier capability without bypassing quotas or incurring charges. If hard quota/context or genuine external blocker occurs, save `CURRENT_WORK_CHECKPOINT.md` and resume the same feature first. Never claim blocked checks passed.
+- Keep service-role/database/AI/search keys server-side. Do not expose secrets or sensitive student data in client, Git, logs or prompts. Do not enable billing, deploy, provision resources, delete data or perform destructive migration without explicit approval.
+- Explain decisions/manual steps in simple Bangla; keep code and technical docs in clear English.
+
+## Phase gate
+If Phase 0 has not been completed and approved, perform **Phase 0 read-only audit only**. Do not modify production code, dependencies, schema, cloud settings or credentials. Stop and await approval. After approval, follow the fixed Phase 0–13 sequence in the master prompt; Phase 13 contains seven DIF sub-features. There is no separate Phase 14.
+
+
+## DESIGN-01 — Mandatory visual-reference implementation
+Inspect `design-reference/scholarly-workspace-reference.jpg` and follow `DESIGN_REFERENCE_SPEC.md` for all frontend work. Use the warm ivory/burgundy scholarly editorial style, elegant serif display typography, readable Bangla/English body typography, editorial hero and functional Student Practice Studio cards (Topic Practice, Mock Viva, Rapid Fire) plus a visible Join Campaign route. These cards reuse the existing Individual Viva engine. Teacher and Platform Admin share the brand but use distinct role-specific workspaces. Do not copy the screenshot artwork/logo or use decorative-only cards. Verify actual phone/tablet/desktop screenshots, contrast, responsive behavior and all interactions before marking DESIGN-01 complete.

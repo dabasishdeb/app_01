@@ -1,0 +1,6 @@
+{
+  "name": "Viva Examiner",
+  "description": "Online-only bilingual AI Viva Examiner and scholarly oral assessment platform with student practice, teacher campaigns, and PEAS evaluation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
